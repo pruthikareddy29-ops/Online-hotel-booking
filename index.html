@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Booking System</title>
+
+<style>
+body{
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg,#89f7fe,#66a6ff);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background:white;
+padding:30px;
+border-radius:12px;
+width:420px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input,select{
+width:100%;
+padding:10px;
+margin:8px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:6px;
+background:#2ecc71;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#27ae60;
+}
+
+.output{
+margin-top:20px;
+padding:15px;
+background:#f3f3f3;
+border-radius:6px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Hotel Booking</h2>
+
+<form id="bookingForm">
+
+<label>Hotel Name</label>
+<input type="text" id="hotel" placeholder="Enter hotel name" required>
+
+<label>Guest Name</label>
+<input type="text" id="name" placeholder="Enter guest name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone" placeholder="Enter phone number" required>
+
+<label>Room Type</label>
+<select id="room">
+<option>Single Room</option>
+<option>Double Room</option>
+<option>Deluxe Room</option>
+<option>Suite</option>
+</select>
+
+<label>Check-in Date</label>
+<input type="date" id="checkin" required>
+
+<label>Check-out Date</label>
+<input type="date" id="checkout" required>
+
+<label>Number of Guests</label>
+<input type="number" id="guests" min="1" max="10" required>
+
+<label>Payment Method</label>
+<select id="payment">
+<option>Cash</option>
+<option>UPI</option>
+<option>Card</option>
+<option>Online</option>
+</select>
+
+<button type="submit">Book Room</button>
+
+</form>
+
+<div class="output" id="result" style="display:none"></div>
+
+<button onclick="printPage()">Print Booking</button>
+<button onclick="download()">Download Booking</button>
+
+</div>
+
+<script>
+
+let bookingID = "HOTEL" + Math.floor(Math.random()*100000);
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let hotel=document.getElementById("hotel").value;
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let room=document.getElementById("room").value;
+let checkin=document.getElementById("checkin").value;
+let checkout=document.getElementById("checkout").value;
+let guests=document.getElementById("guests").value;
+let payment=document.getElementById("payment").value;
+
+let result = `
+<h3>Booking Confirmed</h3>
+<p><b>Booking ID:</b> ${bookingID}</p>
+<p><b>Hotel:</b> ${hotel}</p>
+<p><b>Guest Name:</b> ${name}</p>
+<p><b>Phone:</b> ${phone}</p>
+<p><b>Room Type:</b> ${room}</p>
+<p><b>Check-in:</b> ${checkin}</p>
+<p><b>Check-out:</b> ${checkout}</p>
+<p><b>Guests:</b> ${guests}</p>
+<p><b>Payment:</b> ${payment}</p>
+`;
+
+document.getElementById("result").innerHTML=result;
+document.getElementById("result").style.display="block";
+
+});
+
+function printPage(){
+window.print();
+}
+
+function download(){
+
+let text=document.getElementById("result").innerText;
+
+let blob=new Blob([text],{type:"text/plain"});
+
+let link=document.createElement("a");
+
+link.href=URL.createObjectURL(blob);
+link.download="hotel_booking.txt";
+
+link.click();
+}
+
+</script>
+
+</body>
+</html>
